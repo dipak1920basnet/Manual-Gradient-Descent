@@ -25,32 +25,39 @@ class GradientDescent:
         plt.yticks(np.arange(start, end+1, 1))
         plt.grid(True, which='both', linewidth=0.5, alpha=0.3)
 
-    def gradient_descent(self, lr=0.1, steps=50):
-        history = [(self.x, self.y)]
+    def gradient_descent(self, lr=0.7, steps=50):
+        history = []
         x = self.x 
         y = self.y
 
         for i in range(steps):
             grad = GradientDescent.gradient(x,y)
-            x -= lr * grad[0]
-            y -= lr * grad[1]
-            history.append((x,y))
-            if abs(x) < 1e-6 and abs(y) < 1e-6:
-                break
+            step_x = -lr * grad[0]
+            step_y = -lr * grad[1]
+            history.append((x,y, step_x, step_y))
+            # if abs(x) < 1e-6 and abs(y) < 1e-6:
+            #     break
+            x += step_x
+            y += step_y
         return history
     
     def plot_quiver_contour(self, start, end, box):
         GradientDescent.plot_contour(start, end, box)
         history = self.gradient_descent()
-        for i, value in enumerate(history):
-            if i % 3 != 0:
+        for x,y, step_x, step_y in history:
+            # grad = GradientDescent.gradient(x,y)
+            if x < 0 and y < 0:
+            #     break
+                plt.quiver(x,y,-step_x, -step_y,
+                        angles='xy', 
+                        scale_units='xy',
+                        scale=3,
+                        width = 0.003)
                 continue
-            x,y = value[0], value[1]
-            grad = GradientDescent.gradient(x,y)
-            plt.quiver(x,y,-grad[0], -grad[1],
+            plt.quiver(x,y,step_x, step_y,
                        angles='xy', 
                        scale_units='xy',
-                       scale=10,
+                       scale=3,
                        width = 0.003)
             
         plt.axhline(0, color="black")
@@ -64,6 +71,8 @@ x0, y0 = 2,3
 x1, y1 = 7,8
 first = GradientDescent(x0, y0)
 second = GradientDescent(x1, y1)
+third = GradientDescent(10,12)
 
-first.plot_quiver_contour(-15,15,100)
+# first.plot_quiver_contour(-15,15,100)
 # second.plot_quiver_contour(-15,15,100)
+third.plot_quiver_contour(-20,20,200)
