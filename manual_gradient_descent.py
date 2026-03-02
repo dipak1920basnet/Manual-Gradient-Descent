@@ -41,9 +41,9 @@ class GradientDescent:
             y += step_y
         return history
     
-    def plot_quiver_contour(self, start, end, box):
+    def plot_quiver_contour(self, start, end, box, history):
         GradientDescent.plot_contour(start, end, box)
-        history = self.gradient_descent()
+        # history = self.gradient_descent()
         for x,y, step_x, step_y in history:
             # grad = GradientDescent.gradient(x,y)
             if x < 0 and y < 0:
@@ -75,4 +75,4 @@ third = GradientDescent(10,12)
 
 # first.plot_quiver_contour(-15,15,100)
 # second.plot_quiver_contour(-15,15,100)
-third.plot_quiver_contour(-20,20,200)
+third.plot_quiver_contour(-20,20,200,third.gradient_descent())
