@@ -21,9 +21,12 @@ class GradientDescent:
         X, Y = np.meshgrid(X,Y)
         Z = GradientDescent.f(X,Y)
         plt.contour(X,Y,Z,levels=20, cmap="viridis")
+        plt.xticks(np.arange(start, end+1, 1))   # grid every 1 unit
+        plt.yticks(np.arange(start, end+1, 1))
+        plt.grid(True, which='both', linewidth=0.5, alpha=0.3)
 
     def gradient_descent(self, lr=0.1, steps=50):
-        history = []
+        history = [(self.x, self.y)]
         x = self.x 
         y = self.y
 
@@ -32,20 +35,29 @@ class GradientDescent:
             x -= lr * grad[0]
             y -= lr * grad[1]
             history.append((x,y))
+            if abs(x) < 1e-6 and abs(y) < 1e-6:
+                break
         return history
     
     def plot_quiver_contour(self, start, end, box):
         GradientDescent.plot_contour(start, end, box)
         history = self.gradient_descent()
-        for value in history:
+        for i, value in enumerate(history):
+            if i % 3 != 0:
+                continue
             x,y = value[0], value[1]
             grad = GradientDescent.gradient(x,y)
-            plt.quiver(x,y,grad[0], grad[1])
+            plt.quiver(x,y,-grad[0], -grad[1],
+                       angles='xy', 
+                       scale_units='xy',
+                       scale=10,
+                       width = 0.003)
+            
         plt.axhline(0, color="black")
         plt.axvline(0, color="black")
         plt.xlim(start,end)
         plt.ylim(start,end)
-        plt.grid()
+        # plt.grid()
         plt.show()
 
 x0, y0 = 2,3
