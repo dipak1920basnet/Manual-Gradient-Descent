@@ -1,0 +1,57 @@
+import numpy as np 
+import matplotlib.pyplot as plt
+
+class GradientDescent:
+    def __init__(self, x, y):
+        self.x = x
+        self.y = y 
+
+    @staticmethod
+    def f(x,y):
+        return x**2 + y**2
+    
+    @staticmethod
+    def gradient(x,y):
+        return np.array([2*x,2*y])
+
+    @staticmethod
+    def plot_contour(start, end, box):
+        X = np.linspace(start, end, box)
+        Y = np.linspace(start, end, box)
+        X, Y = np.meshgrid(X,Y)
+        Z = GradientDescent.f(X,Y)
+        plt.contour(X,Y,Z,levels=20, cmap="viridis")
+
+    def gradient_descent(self, lr=0.1, steps=50):
+        history = []
+        x = self.x 
+        y = self.y
+
+        for i in range(steps):
+            grad = GradientDescent.gradient(x,y)
+            x -= lr * grad[0]
+            y -= lr * grad[1]
+            history.append((x,y))
+        return history
+    
+    def plot_quiver_contour(self, start, end, box):
+        GradientDescent.plot_contour(start, end, box)
+        history = self.gradient_descent()
+        for value in history:
+            x,y = value[0], value[1]
+            grad = GradientDescent.gradient(x,y)
+            plt.quiver(x,y,grad[0], grad[1])
+        plt.axhline(0, color="black")
+        plt.axvline(0, color="black")
+        plt.xlim(start,end)
+        plt.ylim(start,end)
+        plt.grid()
+        plt.show()
+
+x0, y0 = 2,3
+x1, y1 = 7,8
+first = GradientDescent(x0, y0)
+second = GradientDescent(x1, y1)
+
+first.plot_quiver_contour(-15,15,100)
+# second.plot_quiver_contour(-15,15,100)
